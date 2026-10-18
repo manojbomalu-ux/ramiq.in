@@ -385,9 +385,10 @@ export default function WelcomePage() {
       {/* Footer */}
       <footer className="border-t border-slate-800/80 bg-slate-950 py-8 px-6 mt-12">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© 2026 RAMIQ (ramiq.in). All rights reserved.</p>
+          <p>© 2026 RAMIQ AI (ramiq.in). All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/" className="hover:text-brand-400 transition">Home</Link>
+            <Link href="/pricing" className="hover:text-brand-400 transition">Pricing</Link>
             <Link href="/privacy" className="hover:text-brand-400 transition">Privacy Policy</Link>
             <span className="text-slate-600">|</span>
             <span className="text-emerald-400 font-semibold flex items-center gap-1">

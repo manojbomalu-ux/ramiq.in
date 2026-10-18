@@ -49,8 +49,8 @@ export async function POST(req: NextRequest) {
     const payment = payload?.payment?.entity || payload?.order?.entity || {};
     const notes = payment.notes || {};
     const userId = notes.userId || notes.user_id;
-    const planType = notes.planType || notes.plan_type; // 'pro' (₹1,499) or 'growth' (₹3,999)
-    const amountInPaise = payment.amount; // 149900 or 399900
+    const planType = (notes.planType || notes.plan_type || "").toLowerCase(); // 'starter' (₹799), 'growth' (₹1,999), or 'agency' (₹4,999)
+    const amountInPaise = payment.amount || 0; // 79900, 199900, or 499900
 
     if (userId) {
       const userRef = doc(db, "users", userId);
@@ -58,10 +58,20 @@ export async function POST(req: NextRequest) {
       switch (event) {
         case "payment.captured":
         case "order.paid": {
-          // Determine plan from notes or amount
-          const isGrowth = planType === "growth" || amountInPaise >= 399900;
-          const assignedPlan = isGrowth ? "growth" : "pro";
-          const addedCredits = isGrowth ? 2500 : 750;
+          // Determine plan from notes or amount in paise
+          let assignedPlan: "starter" | "growth" | "agency" = "starter";
+          let addedCredits = 500;
+
+          if (planType === "agency" || amountInPaise >= 499900) {
+            assignedPlan = "agency";
+            addedCredits = 10000;
+          } else if (planType === "growth" || amountInPaise >= 199900) {
+            assignedPlan = "growth";
+            addedCredits = 2500;
+          } else {
+            assignedPlan = "starter";
+            addedCredits = 500;
+          }
 
           await updateDoc(userRef, {
             plan: assignedPlan,

@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | RAMIQ — 100% Compliant AI Prospecting",
+  title: "Privacy Policy | RAMIQ AI — AI-Powered Growth Marketing Platform",
   description:
-    "Privacy Policy for RAMIQ (ramiq.in). Learn how we protect your personal data, secure AI API transmissions, and respect LinkedIn user privacy.",
+    "Privacy Policy for RAMIQ AI (https://ramiq.in). Learn how we protect customer data, secure AI API transmissions, and ensure LinkedIn ToS compliance.",
 };
 
 export default function PrivacyPage() {
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
             </div>
             <h3 className="text-xs font-bold text-white">Zero Data Selling</h3>
             <p className="text-[11px] text-slate-400 leading-relaxed">
-              We never sell, rent, or monetize your personal information or prospect research.
+              We never sell, rent, or monetize your personal information or business research.
             </p>
           </div>
 
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
             </div>
             <h3 className="text-xs font-bold text-white">No AI Model Training</h3>
             <p className="text-[11px] text-slate-400 leading-relaxed">
-              Customer prompts and notes are never used to train public foundation AI models.
+              Customer prompts, generated images, and notes are never used to train public foundation AI models.
             </p>
           </div>
 
@@ -100,11 +100,11 @@ export default function PrivacyPage() {
               <span>1. Introduction &amp; Overview</span>
             </h2>
             <p>
-              Welcome to <strong>RAMIQ</strong> (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;), available at{" "}
+              Welcome to <strong>RAMIQ AI</strong> (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;), available at{" "}
               <a href="https://ramiq.in" className="text-brand-400 underline underline-offset-4">
                 https://ramiq.in
               </a>
-              . RAMIQ provides an AI-assisted B2B prospecting platform and Chrome Extension equipped with a patent-pending 3-second Human-in-the-Loop review queue designed for 100% LinkedIn ToS compliance.
+              . RAMIQ AI is the All-in-One AI Growth Marketing &amp; Sales Operating System designed for local businesses, startups, agencies, consultants, and growing brands in India. Our platform encompasses AI business analysis, high-converting content generation, visual image creation, strategic marketing advice, competitor intelligence, social media scheduling, and our flagship Human-in-the-Loop browser extension.
             </p>
             <p>
               This Privacy Policy explains how we collect, process, store, and protect your information when you access our website, use our Chrome Extension, or interact with our API services.
@@ -244,10 +244,11 @@ export default function PrivacyPage() {
       {/* Footer */}
       <footer className="border-t border-slate-800/80 bg-slate-950 py-8 px-6 mt-12">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© 2026 RAMIQ (ramiq.in). All rights reserved.</p>
+          <p>© 2026 RAMIQ AI (ramiq.in). All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/" className="hover:text-brand-400 transition">Home</Link>
-            <Link href="/welcome" className="hover:text-brand-400 transition">Get Extension</Link>
+            <Link href="/pricing" className="hover:text-brand-400 transition">Pricing</Link>
+            <Link href="/welcome" className="hover:text-brand-400 transition">Start Free Trial</Link>
             <span className="text-slate-600">|</span>
             <span className="text-emerald-400 font-semibold flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />

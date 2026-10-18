@@ -30,7 +30,7 @@ export interface UserProfile {
   email: string;
   displayName?: string;
   credits: number;
-  plan: "free" | "pro" | "growth";
+  plan: "free" | "starter" | "growth" | "agency" | "pro";
   welcomeClaimed: boolean;
   createdAt?: any;
   updatedAt?: any;

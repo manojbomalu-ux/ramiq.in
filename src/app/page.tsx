@@ -21,7 +21,16 @@ import {
   AlertTriangle,
   Award,
   Cpu,
+  BarChart3,
+  PenTool,
+  Image as ImageIcon,
+  Compass,
+  Share2,
+  Lightbulb,
+  CreditCard,
+  Building2,
 } from "lucide-react";
+import { PRICING_PLANS } from "@/lib/pricing";
 
 interface Prospect {
   id: number;
@@ -138,23 +147,24 @@ export default function HomePage() {
       {/* Navigation Bar */}
       <header className="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 px-6 py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-accent-indigo flex items-center justify-center shadow-lg shadow-brand-500/20">
               <Zap className="w-5 h-5 text-white" />
             </div>
             <div>
               <span className="text-xl font-bold tracking-tight text-white flex items-center gap-1.5">
-                RAMIQ<span className="text-brand-400 text-xs px-2 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/20">.in</span>
+                RAMIQ<span className="text-brand-400 text-xs px-2 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/20">AI</span>
               </span>
-              <p className="text-[10px] text-slate-400 font-medium">3-Second Human-in-the-Loop AI</p>
+              <p className="text-[10px] text-slate-400 font-medium">Growth Marketing &amp; Sales OS</p>
             </div>
-          </div>
+          </Link>
 
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+            <a href="#features" className="hover:text-brand-400 transition-colors">Core Modules</a>
             <a href="#how-it-works" className="hover:text-brand-400 transition-colors">How It Works</a>
-            <a href="#speedrun" className="hover:text-brand-400 transition-colors">Speedrun Demo</a>
-            <a href="#safety" className="hover:text-brand-400 transition-colors">ToS Compliance</a>
-            <a href="#pricing" className="hover:text-brand-400 transition-colors">Pricing (INR)</a>
+            <a href="#speedrun" className="hover:text-brand-400 transition-colors">Simulator</a>
+            <Link href="/pricing" className="hover:text-brand-400 transition-colors">Pricing (INR)</Link>
+            <Link href="/privacy" className="hover:text-brand-400 transition-colors">Privacy</Link>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -163,7 +173,7 @@ export default function HomePage() {
               href="/welcome"
               className="inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-lg bg-gradient-to-r from-brand-500 to-accent-indigo hover:from-brand-600 hover:to-indigo-600 text-white shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-0.5"
             >
-              <span>Add to Chrome</span>
+              <span>Start Free Trial</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -177,23 +187,17 @@ export default function HomePage() {
         <div className="absolute top-1/3 right-1/4 w-[300px] h-[250px] bg-accent-indigo/15 blur-[120px] pointer-events-none rounded-full" />
 
         <div className="max-w-5xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-6">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>100% LinkedIn ToS Compliant • Zero Account Bans</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider mb-6">
+            <Sparkles className="w-4 h-4 text-brand-400" />
+            <span>Powered by Advanced AI</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
-            B2B Prospecting at Supersonic Speed.{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-sky-300 to-indigo-400">
-              Guaranteed Account Safety.
-            </span>
+            The All-in-One AI Growth Marketing &amp; Sales Operating System
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10">
-            Stop risking your personal LinkedIn profile with headless scrapers.
-            RAMIQ pairs <strong className="text-white">Google Gemini 2.5 Flash</strong> research with{" "}
-            <strong className="text-white">OpenAI GPT-4o-mini</strong> copy inside an exhilarating{" "}
-            <span className="text-brand-400 font-semibold underline decoration-brand-500/50">3-second human review queue</span>.
+            RAMIQ AI helps local businesses, startups, agencies, consultants, and growing brands create high-quality marketing content, analyze competitors, generate AI-powered social media posts, automate publishing, and improve their online presence.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
@@ -202,14 +206,14 @@ export default function HomePage() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold text-base shadow-xl shadow-brand-500/30 transition-all transform hover:-translate-y-0.5"
             >
               <Zap className="w-5 h-5 text-amber-300 fill-amber-300" />
-              <span>Get Chrome Extension (Free 50 Credits)</span>
+              <span>Start Free Trial</span>
             </Link>
             <a
-              href="#speedrun"
+              href="#features"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-base transition"
             >
-              <Clock className="w-4 h-4 text-brand-400" />
-              <span>Test 3-Second Queue Demo</span>
+              <Layers className="w-4 h-4 text-brand-400" />
+              <span>Explore Features</span>
             </a>
           </div>
 
@@ -217,29 +221,197 @@ export default function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-slate-800/80 text-left">
             <div>
               <div className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-1">
-                <span>0</span>
-                <span className="text-emerald-400 text-lg">Bans</span>
+                <span>7-in-1</span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">100% human-approved physical clicks</p>
+              <p className="text-xs text-slate-400 mt-1">Full-stack growth marketing modules</p>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-extrabold text-brand-400">
                 3.0s
               </div>
-              <p className="text-xs text-slate-400 mt-1">Average review time per decision-maker</p>
+              <p className="text-xs text-slate-400 mt-1">Rapid review productivity queue</p>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-extrabold text-indigo-400">
-                44.8%
+                100%
               </div>
-              <p className="text-xs text-slate-400 mt-1">Connection accept rate vs 14% industry avg</p>
+              <p className="text-xs text-slate-400 mt-1">Human-in-the-Loop ToS safety</p>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-extrabold text-amber-400 flex items-center gap-1">
-                <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
-                <span>4.9 / 5</span>
+                <span>₹799</span>
+                <span className="text-xs text-slate-400 font-normal">/mo</span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">Rated by 850+ Indian SDRs & Founders</p>
+              <p className="text-xs text-slate-400 mt-1">Starting India-centric INR pricing</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Platform Features Grid */}
+      <section id="features" className="py-20 px-6 relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16 space-y-3">
+            <span className="text-brand-400 text-xs font-bold tracking-widest uppercase">
+              Full-Stack Growth Architecture
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
+              7 Core AI Modules Powering Your Business
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto text-sm">
+              Tailored specifically for Indian entrepreneurs, sales teams, agencies, and consultants who need accessible enterprise-grade AI without complex setups.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {/* 1. AI Business Analysis */}
+            <div className="glass-card rounded-2xl p-7 border border-slate-800 hover:border-brand-500/40 transition group flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <BarChart3 className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Module 01</span>
+                  <h3 className="text-lg font-bold text-white mt-1">AI Business Analysis</h3>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Deep automated audits of your brand presence and market alignment. Identifies growth opportunities, brand inconsistencies, and positioning gaps.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-slate-800/60 mt-6 flex items-center text-[11px] text-blue-400 font-semibold gap-1">
+                <span>Automated Brand Audit</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </div>
+            </div>
+
+            {/* 2. Content Generation */}
+            <div className="glass-card rounded-2xl p-7 border border-slate-800 hover:border-brand-500/40 transition group flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <PenTool className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">Module 02</span>
+                  <h3 className="text-lg font-bold text-white mt-1">Content Generation</h3>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  High-converting marketing copy, blog posts, and campaign messaging. Crafts compelling copy calibrated to your distinct industry voice and ICP.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-slate-800/60 mt-6 flex items-center text-[11px] text-indigo-400 font-semibold gap-1">
+                <span>Conversion-First Copy</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </div>
+            </div>
+
+            {/* 3. Image Creation */}
+            <div className="glass-card rounded-2xl p-7 border border-slate-800 hover:border-brand-500/40 transition group flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <ImageIcon className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-violet-400 uppercase tracking-wider">Module 03</span>
+                  <h3 className="text-lg font-bold text-white mt-1">Image Creation</h3>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  High-resolution, AI-generated visual assets tailored for social media. Produce stunning graphics, banner artwork, and creative campaign visual backdrops.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-slate-800/60 mt-6 flex items-center text-[11px] text-violet-400 font-semibold gap-1">
+                <span>Studio Visual Assets</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </div>
+            </div>
+
+            {/* 4. Marketing Advisor */}
+            <div className="glass-card rounded-2xl p-7 border border-slate-800 hover:border-brand-500/40 transition group flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Lightbulb className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Module 04</span>
+                  <h3 className="text-lg font-bold text-white mt-1">Marketing Advisor</h3>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Strategic AI recommendations and credit-based tools to accelerate growth. Continuous data-driven coaching on channels, budgets, and messaging.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-slate-800/60 mt-6 flex items-center text-[11px] text-amber-400 font-semibold gap-1">
+                <span>Strategic AI Copilot</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </div>
+            </div>
+
+            {/* 5. Competitor Intelligence */}
+            <div className="glass-card rounded-2xl p-7 border border-slate-800 hover:border-brand-500/40 transition group flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Compass className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Module 05</span>
+                  <h3 className="text-lg font-bold text-white mt-1">Competitor Intelligence</h3>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Real-time competitor tracking and actionable market insights. Uncover your competitors&apos; marketing campaigns, target keywords, and content strategy in India.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-slate-800/60 mt-6 flex items-center text-[11px] text-emerald-400 font-semibold gap-1">
+                <span>Real-Time Market Spy</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </div>
+            </div>
+
+            {/* 6. Social Media Automation */}
+            <div className="glass-card rounded-2xl p-7 border border-slate-800 hover:border-brand-500/40 transition group flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Share2 className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-sky-400 uppercase tracking-wider">Module 06</span>
+                  <h3 className="text-lg font-bold text-white mt-1">Social Media Automation</h3>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  AI-powered social post generation and scheduling across platforms. Draft multi-platform posts, hashtags, and schedule updates effortlessly.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-slate-800/60 mt-6 flex items-center text-[11px] text-sky-400 font-semibold gap-1">
+                <span>Omnichannel Scheduling</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </div>
+            </div>
+
+            {/* 7. Sales Productivity Extension */}
+            <div className="md:col-span-2 lg:col-span-3 rounded-2xl p-8 border-2 border-brand-500/50 bg-gradient-to-r from-brand-950/40 via-slate-900 to-indigo-950/40 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+              <div className="space-y-3 max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-500/40 text-brand-300 text-[11px] font-bold uppercase tracking-wider">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Module 07 • Flagship Browser Assistant</span>
+                </div>
+                <h3 className="text-2xl font-bold text-white">
+                  Sales Productivity Extension
+                </h3>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Human-in-the-Loop browser assistant for safe, automated outreach. Features our patent-pending 3-second rapid review queue that eliminates account ban risks while boosting connection accept rates to 44%+.
+                </p>
+              </div>
+              <div className="shrink-0 flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                <a
+                  href="#speedrun"
+                  className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold text-center transition"
+                >
+                  Try Queue Simulator
+                </a>
+                <Link
+                  href="/welcome"
+                  className="px-5 py-3 rounded-xl bg-gradient-to-r from-brand-500 to-accent-indigo hover:from-brand-600 hover:to-indigo-600 text-white text-xs font-bold text-center shadow-lg shadow-brand-500/25 transition"
+                >
+                  Start Free Trial
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -524,138 +696,83 @@ export default function HomePage() {
           <div className="text-center mb-16">
             <span className="text-brand-400 text-xs font-bold tracking-widest uppercase">Transparent INR Pricing</span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white mt-2">
-              Start Free. Scale As You Close Deals.
+              Simple Plans for Indian Businesses
             </h2>
             <p className="text-slate-400 max-w-xl mx-auto text-sm mt-3">
-              Payments processed securely via Razorpay. Accepts UPI, Google Pay, NetBanking, and all Indian Debit/Credit Cards.
+              All prices in Indian Rupees (INR). Payments processed securely via Razorpay. Supports UPI, NetBanking, and all Indian Debit/Credit Cards.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 items-stretch">
-            {/* Free Tier */}
-            <div className="glass-card rounded-2xl p-8 border border-slate-800 flex flex-col justify-between">
-              <div>
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Free Starter</span>
-                <div className="mt-4 mb-6">
-                  <span className="text-4xl font-extrabold text-white">₹0</span>
-                  <span className="text-slate-400 text-sm ml-1.5">/ forever</span>
-                </div>
-                <p className="text-xs text-slate-300 mb-6">
-                  Perfect for testing the 3-second review workflow on your target accounts.
-                </p>
-                <ul className="space-y-3 text-xs text-slate-300 mb-8">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>50 Free AI Prospecting Credits</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Chrome Sidepanel Extension</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>3-Second Human Review Queue</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Gemini 2.5 Flash ICP Scoring</span>
-                  </li>
-                </ul>
-              </div>
-
-              <Link
-                href="/welcome"
-                className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs text-center border border-slate-700 transition"
+            {PRICING_PLANS.map((plan) => (
+              <div
+                key={plan.id}
+                className={`rounded-3xl p-8 flex flex-col justify-between relative transition-all duration-300 ${
+                  plan.popular
+                    ? "glass-panel border-2 border-brand-500 shadow-2xl shadow-brand-500/20 bg-gradient-to-b from-slate-900/90 to-brand-950/30 scale-[1.02]"
+                    : "glass-card border border-slate-800 hover:border-slate-700 bg-slate-900/50"
+                }`}
               >
-                Claim 50 Free Credits
-              </Link>
-            </div>
+                {plan.popular && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-500 to-accent-indigo text-white px-3.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase shadow">
+                    Most Popular
+                  </div>
+                )}
 
-            {/* Pro Tier (Popular) */}
-            <div className="glass-panel rounded-2xl p-8 border-2 border-brand-500 relative flex flex-col justify-between shadow-2xl shadow-brand-500/20">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-500 to-accent-indigo text-white px-3.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase shadow">
-                Most Popular for SDRs
-              </div>
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className={`text-xs font-bold uppercase tracking-wider ${plan.popular ? "text-brand-400" : "text-slate-400"}`}>
+                      {plan.name}
+                    </span>
+                  </div>
 
-              <div>
-                <span className="text-xs font-bold text-brand-400 uppercase tracking-wider">Pro Plan</span>
-                <div className="mt-4 mb-6">
-                  <span className="text-4xl font-extrabold text-white">₹1,499</span>
-                  <span className="text-slate-400 text-sm ml-1.5">/ month</span>
+                  <div className="mt-4 mb-4">
+                    <span className="text-4xl font-extrabold text-white">{plan.price}</span>
+                    <span className="text-slate-400 text-sm ml-1.5">{plan.period}</span>
+                  </div>
+
+                  <p className="text-xs text-slate-300 mb-6 min-h-[36px]">
+                    {plan.description}
+                  </p>
+
+                  <ul className="space-y-3 text-xs text-slate-300 mb-8 border-t border-slate-800/80 pt-6">
+                    {plan.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${plan.popular ? "text-brand-400" : "text-emerald-400"}`} />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="text-xs text-slate-300 mb-6">
-                  Everything an SDR or founder needs to book 20+ qualified sales calls every month.
-                </p>
-                <ul className="space-y-3 text-xs text-slate-200 mb-8">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
-                    <span className="font-semibold text-white">750 AI Prospecting Credits / mo</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
-                    <span>Gemini 2.5 Flash + GPT-4o-mini Hybrid Routing</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
-                    <span>Hotkeys Speedrun Mode (Space to send, Esc to skip)</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
-                    <span>CSV & HubSpot / Salesforce Lead Export</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
-                    <span>Priority Razorpay Instant Activation</span>
-                  </li>
-                </ul>
-              </div>
 
-              <Link
-                href="/welcome?plan=pro"
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-accent-indigo hover:from-brand-600 hover:to-indigo-600 text-white font-bold text-xs text-center shadow-lg shadow-brand-500/30 transition transform hover:-translate-y-0.5"
-              >
-                Upgrade to Pro (₹1,499/mo)
-              </Link>
-            </div>
-
-            {/* Growth Tier */}
-            <div className="glass-card rounded-2xl p-8 border border-slate-800 flex flex-col justify-between">
-              <div>
-                <span className="text-xs font-bold text-accent-indigo uppercase tracking-wider">Growth & Agency</span>
-                <div className="mt-4 mb-6">
-                  <span className="text-4xl font-extrabold text-white">₹3,999</span>
-                  <span className="text-slate-400 text-sm ml-1.5">/ month</span>
+                <div>
+                  <Link
+                    href={`/welcome?plan=${plan.id}`}
+                    className={`w-full py-3.5 rounded-xl font-bold text-xs text-center flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 ${
+                      plan.popular
+                        ? "bg-gradient-to-r from-brand-500 to-accent-indigo hover:from-brand-600 hover:to-indigo-600 text-white shadow-lg shadow-brand-500/30"
+                        : "bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
+                    }`}
+                  >
+                    <span>{plan.buttonText}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <p className="text-[10px] text-center text-slate-500 mt-2">
+                    Instant activation via Razorpay
+                  </p>
                 </div>
-                <p className="text-xs text-slate-300 mb-6">
-                  For sales agencies, scaling SDR teams, and multi-profile operations.
-                </p>
-                <ul className="space-y-3 text-xs text-slate-300 mb-8">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                    <span className="font-semibold text-white">2,500 AI Prospecting Credits / mo</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                    <span>3 Team Seats Included</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                    <span>Custom ICP Tuning & Prompt Rules</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                    <span>Dedicated WhatsApp / Slack Support</span>
-                  </li>
-                </ul>
               </div>
+            ))}
+          </div>
 
-              <Link
-                href="/welcome?plan=growth"
-                className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs text-center border border-slate-700 transition"
-              >
-                Get Growth Plan (₹3,999/mo)
-              </Link>
-            </div>
+          <div className="mt-12 text-center">
+            <Link
+              href="/pricing"
+              className="inline-flex items-center gap-2 text-xs font-bold text-brand-400 hover:text-brand-300 transition"
+            >
+              <span>View Detailed Pricing Breakdown &amp; Payment FAQs</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </section>
@@ -668,18 +785,18 @@ export default function HomePage() {
               <Zap className="w-4 h-4" />
             </div>
             <div>
-              <p className="font-bold text-white">RAMIQ (ramiq.in)</p>
-              <p className="text-[11px] text-slate-500">B2B AI Prospecting Chrome Extension with 3-Second Review Queue</p>
+              <p className="font-bold text-white">RAMIQ AI (ramiq.in)</p>
+              <p className="text-[11px] text-slate-500">The All-in-One AI Growth Marketing &amp; Sales Operating System</p>
             </div>
           </div>
 
           <div className="flex items-center gap-6">
-            <Link href="/welcome" className="hover:text-brand-400 transition">Get Extension</Link>
+            <a href="#features" className="hover:text-brand-400 transition">Core Modules</a>
             <a href="#speedrun" className="hover:text-brand-400 transition">Simulator</a>
-            <a href="#pricing" className="hover:text-brand-400 transition">Pricing</a>
+            <Link href="/pricing" className="hover:text-brand-400 transition">Pricing</Link>
             <Link href="/privacy" className="hover:text-brand-400 transition">Privacy</Link>
             <span className="text-slate-600">|</span>
-            <span>Made for high-performing Indian sales teams</span>
+            <span>Designed for Indian Businesses &amp; Brands</span>
           </div>
         </div>
       </footer>

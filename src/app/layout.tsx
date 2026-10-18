@@ -2,26 +2,31 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RAMIQ | AI B2B Prospecting Chrome Extension with 3s Review Queue",
+  title: "RAMIQ AI | AI-Powered Growth Marketing Platform",
   description:
-    "100% LinkedIn ToS-Compliant prospecting powered by Google Gemini 2.5 Flash and OpenAI GPT-4o-mini. Review, edit, and send hyper-personalized outreach in 3 seconds.",
+    "Simple, affordable, and accessible AI marketing designed for local businesses, startups, agencies, consultants, and growing brands in India.",
+  metadataBase: new URL("https://ramiq.in"),
   keywords: [
+    "RAMIQ AI",
+    "AI marketing platform India",
+    "AI growth marketing",
+    "Social media automation",
+    "Competitor intelligence",
+    "Content generation AI",
+    "Sales productivity extension",
     "B2B prospecting",
-    "LinkedIn Chrome Extension",
-    "Human in the loop",
-    "LinkedIn outreach automation",
-    "Cold messaging",
-    "ICP scoring",
-    "RAMIQ",
   ],
   openGraph: {
-    title: "RAMIQ — Supersonic AI Prospecting with Human-in-the-Loop Safety",
+    title: "RAMIQ AI | AI-Powered Growth Marketing Platform",
     description:
-      "Prospect 10x faster without getting banned. 3-second rapid review queue keeps your LinkedIn account 100% compliant.",
+      "Simple, affordable, and accessible AI marketing designed for local businesses, startups, agencies, consultants, and growing brands in India.",
     url: "https://ramiq.in",
-    siteName: "RAMIQ",
+    siteName: "RAMIQ AI",
     locale: "en_IN",
     type: "website",
+  },
+  alternates: {
+    canonical: "https://ramiq.in",
   },
 };
 
