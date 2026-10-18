@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "RAMIQ — 3s AI B2B Prospecting Review Queue",
+  "version": "1.0.0",
+  "description": "100% LinkedIn ToS-Compliant B2B prospecting extension featuring a 3-second Human-in-the-Loop review queue.",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "https://ramiq.in/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open RAMIQ Review Queue"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+R",
+        "mac": "Alt+R"
+      },
+      "description": "Open RAMIQ Prospecting Side Panel"
+    }
+  }
+}

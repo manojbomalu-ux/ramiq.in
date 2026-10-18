@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAMIQ — 3s Review Queue</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="panel-container">
+    <!-- Top Header -->
+    <header class="panel-header">
+      <div class="brand">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <span class="brand-title">RAMIQ</span>
+          <span class="sub-title">3s HITL Review</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="creditBadge" class="credit-badge">50 Credits</span>
+        <button id="settingsToggleBtn" class="icon-btn" title="API Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Settings Drawer (Hidden by default) -->
+    <div id="settingsDrawer" class="settings-drawer hidden">
+      <div class="settings-group">
+        <label for="apiEndpointInput">API Endpoint</label>
+        <input type="text" id="apiEndpointInput" value="http://localhost:3000" placeholder="http://localhost:3000 or https://ramiq.in" />
+      </div>
+      <div class="settings-group">
+        <label for="icpCriteriaInput">ICP Criteria Prompt</label>
+        <input type="text" id="icpCriteriaInput" value="B2B SaaS Founders, VP Sales, SDR Leads (10-150 employees)" />
+      </div>
+      <button id="saveSettingsBtn" class="btn-primary-sm">Save Preferences</button>
+    </div>
+
+    <!-- 3-Second Review Progress Bar -->
+    <div class="timer-container">
+      <div id="timerBar" class="timer-bar"></div>
+    </div>
+
+    <!-- Review Queue Status Strip -->
+    <div class="queue-strip">
+      <span class="queue-stat">Reviewed: <strong id="approvedCount">0</strong> today</span>
+      <span id="timerStatus" class="timer-countdown">3.0s</span>
+    </div>
+
+    <!-- Active Prospect Card -->
+    <main class="content-body">
+      <!-- Sync notification or profile selector -->
+      <div id="statusNotice" class="status-notice">
+        <span id="statusNoticeText">Detecting LinkedIn Profile...</span>
+        <button id="loadDemoLeadBtn" class="btn-link">Load Demo Lead</button>
+      </div>
+
+      <div class="prospect-card">
+        <div class="prospect-header">
+          <div class="avatar" id="prospectAvatar">👤</div>
+          <div class="prospect-meta">
+            <h3 id="prospectName" class="prospect-name">Tanmay Bhat</h3>
+            <p id="prospectTitle" class="prospect-title">Founder & Content Strategist</p>
+            <p id="prospectCompany" class="prospect-company">Overpowered Labs</p>
+          </div>
+          <div class="icp-badge-container">
+            <div id="icpScoreBadge" class="icp-badge">95% Match</div>
+          </div>
+        </div>
+
+        <!-- Key Extracted Hooks by Gemini -->
+        <div class="signals-section">
+          <div class="signals-title">EXTRACTED HOOKS (GEMINI 2.5 FLASH)</div>
+          <ul id="signalsList" class="signals-list">
+            <li>Active founder building scalable creator tech</li>
+            <li>Posted on outbound fatigue and bad cold emails</li>
+          </ul>
+        </div>
+
+        <!-- Tone selector & Draft Section -->
+        <div class="draft-section">
+          <div class="draft-header">
+            <label for="draftMessageText" class="draft-label">Drafted Note (GPT-4o-mini)</label>
+            <div class="tone-picker">
+              <button class="tone-btn active" data-tone="value_first">Value</button>
+              <button class="tone-btn" data-tone="witty">Witty</button>
+              <button class="tone-btn" data-tone="direct">Direct</button>
+            </div>
+          </div>
+
+          <div class="textarea-wrapper">
+            <textarea
+              id="draftMessageText"
+              rows="4"
+              maxlength="300"
+              placeholder="Generating personalized outreach note..."
+            ></textarea>
+            <div class="char-counter">
+              <span id="charCount">0</span> / 300
+            </div>
+          </div>
+        </div>
+
+        <!-- Compliance & Shortcut Hint -->
+        <div class="hotkey-hints">
+          <span><kbd>Space</kbd> Approve</span>
+          <span><kbd>Esc</kbd> Skip</span>
+          <span><kbd>R</kbd> Regenerate</span>
+        </div>
+
+        <!-- Action Control Buttons -->
+        <div class="actions-footer">
+          <button id="skipBtn" class="btn-skip">
+            <span>Skip Lead</span>
+          </button>
+
+          <button id="regenerateBtn" class="btn-secondary" title="Regenerate message">
+            <span>🔄 Tweak</span>
+          </button>
+
+          <button id="approveBtn" class="btn-approve">
+            <span>Approve &amp; Send</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Compliance Strip -->
+    <footer class="panel-footer">
+      <span>🛡️ 100% LinkedIn ToS Safe • Human In The Loop</span>
+    </footer>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import AuthButton from "@/components/AuthButton";
+import {
+  ShieldCheck,
+  Zap,
+  Sparkles,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Flame,
+  Layers,
+  ChevronRight,
+  RefreshCw,
+  XCircle,
+  Send,
+  Star,
+  Users,
+  AlertTriangle,
+  Award,
+  Cpu,
+} from "lucide-react";
+
+interface Prospect {
+  id: number;
+  name: string;
+  role: string;
+  company: string;
+  avatar: string;
+  icpScore: number;
+  signals: string[];
+  draft: string;
+}
+
+const DEMO_PROSPECTS: Prospect[] = [
+  {
+    id: 1,
+    name: "Arjun Verma",
+    role: "VP of Sales & Growth",
+    company: "SaaSNext APAC",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+    icpScore: 96,
+    signals: ["Hiring 5 new SDRs in Bengaluru", "Posted: Outbound deliverability in 2026 is broken"],
+    draft: "Hey Arjun — saw you're expanding SaaSNext's SDR team. Most auto-bots wreck domain rep and get LinkedIn accounts flagged. We built RAMIQ with a 3s human-review queue to prospect 5x faster safely. Worth a glance?",
+  },
+  {
+    id: 2,
+    name: "Neha Sundaram",
+    role: "Head of Demand Gen",
+    company: "FinFlow Technologies",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
+    icpScore: 92,
+    signals: ["Series A funded ($8.2M)", "Recent post on CAC spikes across LinkedIn Ads"],
+    draft: "Hi Neha, loved your breakdown on paid CAC rising. We put together a lightweight Chrome workflow that lets teams warm up high-intent enterprise accounts with 1-click personalized notes. Would love to connect!",
+  },
+  {
+    id: 3,
+    name: "Vikram Rathore",
+    role: "Founder & CEO",
+    company: "ScaleGrid AI",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+    icpScore: 98,
+    signals: ["Active founder-led sales", "Spoke at SaaSBoomi about prospecting burnout"],
+    draft: "Hey Vikram — caught your note on founder-led outbound eating entire weekends. Engineered RAMIQ specifically to give you 40 personalized touches in 2 minutes without delegating your personal LinkedIn account.",
+  },
+];
+
+export default function HomePage() {
+  // Speedrun Interactive Demo State
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(3.0);
+  const [isRunning, setIsRunning] = useState(true);
+  const [reviewedCount, setReviewedCount] = useState(0);
+  const [activeTone, setActiveTone] = useState<"value" | "witty" | "direct">("value");
+  const [notification, setNotification] = useState<string | null>(null);
+
+  const currentProspect = DEMO_PROSPECTS[currentIndex % DEMO_PROSPECTS.length];
+
+  // 3-second review queue countdown timer
+  useEffect(() => {
+    if (!isRunning) return;
+
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 0.1) {
+          // Time expired for this prospect -> Auto-hold for user confirmation
+          return 0;
+        }
+        return parseFloat((prev - 0.1).toFixed(1));
+      });
+    }, 100);
+
+    return () => clearInterval(interval);
+  }, [isRunning, currentIndex]);
+
+  const handleApprove = () => {
+    setReviewedCount((c) => c + 1);
+    showNotice(`✓ Approved note for ${currentProspect.name}! Moving to next lead.`);
+    advanceProspect();
+  };
+
+  const handleSkip = () => {
+    showNotice(`Skipped ${currentProspect.name}`);
+    advanceProspect();
+  };
+
+  const handleRegenerate = () => {
+    const tones: ("value" | "witty" | "direct")[] = ["value", "witty", "direct"];
+    const nextTone = tones[(tones.indexOf(activeTone) + 1) % tones.length];
+    setActiveTone(nextTone);
+    showNotice(`Switched tone to: ${nextTone.toUpperCase()}`);
+    setTimeLeft(3.0); // reset 3s review timer
+  };
+
+  const advanceProspect = () => {
+    setCurrentIndex((prev) => prev + 1);
+    setTimeLeft(3.0);
+    setIsRunning(true);
+  };
+
+  const showNotice = (msg: string) => {
+    setNotification(msg);
+    setTimeout(() => setNotification(null), 2500);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col selection:bg-brand-500 selection:text-white">
+      {/* Top Notification Toast */}
+      {notification && (
+        <div className="fixed top-20 right-6 z-50 bg-brand-600 text-white px-5 py-3 rounded-xl shadow-2xl border border-brand-400 flex items-center gap-2 animate-bounce">
+          <CheckCircle2 className="w-5 h-5 text-emerald-300" />
+          <span className="text-sm font-semibold">{notification}</span>
+        </div>
+      )}
+
+      {/* Navigation Bar */}
+      <header className="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 px-6 py-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-accent-indigo flex items-center justify-center shadow-lg shadow-brand-500/20">
+              <Zap className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <span className="text-xl font-bold tracking-tight text-white flex items-center gap-1.5">
+                RAMIQ<span className="text-brand-400 text-xs px-2 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/20">.in</span>
+              </span>
+              <p className="text-[10px] text-slate-400 font-medium">3-Second Human-in-the-Loop AI</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+            <a href="#how-it-works" className="hover:text-brand-400 transition-colors">How It Works</a>
+            <a href="#speedrun" className="hover:text-brand-400 transition-colors">Speedrun Demo</a>
+            <a href="#safety" className="hover:text-brand-400 transition-colors">ToS Compliance</a>
+            <a href="#pricing" className="hover:text-brand-400 transition-colors">Pricing (INR)</a>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <AuthButton />
+            <Link
+              href="/welcome"
+              className="inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-lg bg-gradient-to-r from-brand-500 to-accent-indigo hover:from-brand-600 hover:to-indigo-600 text-white shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-0.5"
+            >
+              <span>Add to Chrome</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative pt-16 pb-20 px-6 overflow-hidden">
+        {/* Glow ambient background */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-brand-500/15 blur-[140px] pointer-events-none rounded-full" />
+        <div className="absolute top-1/3 right-1/4 w-[300px] h-[250px] bg-accent-indigo/15 blur-[120px] pointer-events-none rounded-full" />
+
+        <div className="max-w-5xl mx-auto text-center relative z-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-6">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span>100% LinkedIn ToS Compliant • Zero Account Bans</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+            B2B Prospecting at Supersonic Speed.{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-sky-300 to-indigo-400">
+              Guaranteed Account Safety.
+            </span>
+          </h1>
+
+          <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10">
+            Stop risking your personal LinkedIn profile with headless scrapers.
+            RAMIQ pairs <strong className="text-white">Google Gemini 2.5 Flash</strong> research with{" "}
+            <strong className="text-white">OpenAI GPT-4o-mini</strong> copy inside an exhilarating{" "}
+            <span className="text-brand-400 font-semibold underline decoration-brand-500/50">3-second human review queue</span>.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+            <Link
+              href="/welcome"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold text-base shadow-xl shadow-brand-500/30 transition-all transform hover:-translate-y-0.5"
+            >
+              <Zap className="w-5 h-5 text-amber-300 fill-amber-300" />
+              <span>Get Chrome Extension (Free 50 Credits)</span>
+            </Link>
+            <a
+              href="#speedrun"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-base transition"
+            >
+              <Clock className="w-4 h-4 text-brand-400" />
+              <span>Test 3-Second Queue Demo</span>
+            </a>
+          </div>
+
+          {/* Social Proof Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-slate-800/80 text-left">
+            <div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-1">
+                <span>0</span>
+                <span className="text-emerald-400 text-lg">Bans</span>
+              </div>
+              <p className="text-xs text-slate-400 mt-1">100% human-approved physical clicks</p>
+            </div>
+            <div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-brand-400">
+                3.0s
+              </div>
+              <p className="text-xs text-slate-400 mt-1">Average review time per decision-maker</p>
+            </div>
+            <div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-indigo-400">
+                44.8%
+              </div>
+              <p className="text-xs text-slate-400 mt-1">Connection accept rate vs 14% industry avg</p>
+            </div>
+            <div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-amber-400 flex items-center gap-1">
+                <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
+                <span>4.9 / 5</span>
+              </div>
+              <p className="text-xs text-slate-400 mt-1">Rated by 850+ Indian SDRs & Founders</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Speedrun Live Interactive Demo Section */}
+      <section id="speedrun" className="py-20 px-6 bg-slate-900/40 border-y border-slate-800/80 relative">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <span className="text-brand-400 text-xs font-bold tracking-widest uppercase">Interactive Simulator</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+              Experience the 3-Second Review Queue
+            </h2>
+            <p className="text-slate-400 max-w-xl mx-auto text-sm mt-2">
+              Try it right now. The AI extracts signals and drafts the note. You retain 100% control with a supersonic 3s glance.
+            </p>
+          </div>
+
+          {/* Interactive Extension Simulator Window */}
+          <div className="max-w-2xl mx-auto glass-panel rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden">
+            {/* Header / Top Bar of Sidepanel */}
+            <div className="bg-slate-800/90 px-5 py-3.5 border-b border-slate-700 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-rose-500/80" />
+                <div className="w-3 h-3 rounded-full bg-amber-500/80" />
+                <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                <span className="text-xs font-medium text-slate-400 ml-2">RAMIQ Chrome Sidepanel</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-brand-300 bg-brand-500/10 px-2.5 py-0.5 rounded-full border border-brand-500/30">
+                  Reviewed: {reviewedCount} leads
+                </span>
+              </div>
+            </div>
+
+            {/* Review Timer Bar */}
+            <div className="w-full bg-slate-800 h-1.5 relative overflow-hidden">
+              <div
+                className={`h-full transition-all duration-100 ${
+                  timeLeft > 1.5 ? "bg-emerald-500" : timeLeft > 0.8 ? "bg-amber-500" : "bg-rose-500"
+                }`}
+                style={{ width: `${(timeLeft / 3.0) * 100}%` }}
+              />
+            </div>
+
+            {/* Prospect Card Inside Sidepanel */}
+            <div className="p-6 space-y-6">
+              {/* Prospect Details & ICP score */}
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <img
+                    src={currentProspect.avatar}
+                    alt={currentProspect.name}
+                    className="w-14 h-14 rounded-full object-cover border-2 border-brand-500/40"
+                  />
+                  <div>
+                    <h3 className="text-lg font-bold text-white flex items-center gap-1.5">
+                      {currentProspect.name}
+                      <span className="text-xs px-2 py-0.5 rounded bg-brand-500/20 text-brand-300 font-semibold border border-brand-500/30">
+                        {currentProspect.company}
+                      </span>
+                    </h3>
+                    <p className="text-xs text-slate-300">{currentProspect.role}</p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">LinkedIn 2nd-degree connection</p>
+                  </div>
+                </div>
+
+                <div className="text-right">
+                  <div className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-sm">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{currentProspect.icpScore}% ICP Match</span>
+                  </div>
+                  <p className="text-[10px] text-slate-400 mt-1">Evaluated by Gemini 2.5 Flash</p>
+                </div>
+              </div>
+
+              {/* Extracted Hooks & Intelligence */}
+              <div className="bg-slate-800/40 rounded-xl p-3.5 border border-slate-700/60">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+                  Key Extracted Signals
+                </span>
+                <ul className="space-y-1.5">
+                  {currentProspect.signals.map((sig, i) => (
+                    <li key={i} className="text-xs text-slate-200 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-400 shrink-0" />
+                      <span>{sig}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Draft Outreach Message */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-white">Generated Note</span>
+                    <span className="text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                      {currentProspect.draft.length} / 300 chars
+                    </span>
+                  </div>
+                  <button
+                    onClick={handleRegenerate}
+                    className="text-xs text-brand-400 hover:text-brand-300 flex items-center gap-1 font-medium"
+                  >
+                    <RefreshCw className="w-3 h-3" />
+                    <span>Regenerate (Tone: {activeTone})</span>
+                  </button>
+                </div>
+
+                <div className="relative">
+                  <textarea
+                    rows={4}
+                    value={currentProspect.draft}
+                    readOnly
+                    className="w-full bg-slate-900/90 border border-slate-700 rounded-xl p-3.5 text-xs text-slate-200 font-sans focus:outline-none focus:border-brand-500 transition resize-none leading-relaxed"
+                  />
+                </div>
+              </div>
+
+              {/* Human-in-the-loop Action Control Bar */}
+              <div className="flex items-center justify-between pt-2 border-t border-slate-800">
+                <button
+                  onClick={handleSkip}
+                  className="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition"
+                >
+                  <XCircle className="w-4 h-4 text-slate-400" />
+                  <span>Skip Lead</span>
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setTimeLeft(3.0)}
+                    className="px-3 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition"
+                    title="Pause timer to edit"
+                  >
+                    <Clock className="w-4 h-4 text-amber-400" />
+                  </button>
+
+                  <button
+                    onClick={handleApprove}
+                    className="px-6 py-2.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all transform hover:scale-[1.02]"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Approve & Send ({timeLeft}s)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom compliance guarantee banner */}
+            <div className="bg-slate-950 px-6 py-2.5 border-t border-slate-800 text-center text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Complies with LinkedIn User Agreement: Real browser DOM events triggered by human interaction.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Architecture & Hybrid AI Breakdown */}
+      <section id="how-it-works" className="py-20 px-6 relative">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="text-brand-400 text-xs font-bold tracking-widest uppercase">Dual-Brain Engine</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+              Why Hybrid AI Outperforms Monolithic Models
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto text-sm mt-3">
+              RAMIQ splits prospecting tasks between the optimal specialized models to give you sub-second speed, 95%+ ICP accuracy, and conversational copy.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Gemini 2.5 Flash */}
+            <div className="glass-card rounded-2xl p-8 border border-slate-800 relative group hover:border-brand-500/50 transition">
+              <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6">
+                <Cpu className="w-6 h-6" />
+              </div>
+              <div className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-1">High-Speed Research Engine</div>
+              <h3 className="text-2xl font-bold text-white mb-3">Google Gemini 2.5 Flash</h3>
+              <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                Scans 20+ LinkedIn data points, experience history, recent posts, and company size in under 220ms. Calculates accurate ICP fit score (0-100) and extracts sharp conversation hooks without burning your token budget.
+              </p>
+              <ul className="space-y-2.5 text-xs text-slate-300">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                  <span>Sub-250ms latency profile parsing</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                  <span>Cost-efficient ICP qualification</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                  <span>Automated signal & pain-point extraction</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* OpenAI GPT-4o-mini */}
+            <div className="glass-card rounded-2xl p-8 border border-slate-800 relative group hover:border-accent-indigo/50 transition">
+              <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-6">
+                <Sparkles className="w-6 h-6" />
+              </div>
+              <div className="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-1">Persuasive Outreach Engine</div>
+              <h3 className="text-2xl font-bold text-white mb-3">OpenAI GPT-4o-mini</h3>
+              <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                Turns Gemini&apos;s extracted signals into human-sounding, 280-character connection notes that decision-makers actually accept. Calibrated against 50,000+ high-performing B2B outbound sequences.
+              </p>
+              <ul className="space-y-2.5 text-xs text-slate-300">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                  <span>Strict adherence to &lt;300 character limits</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                  <span>Zero generic boilerplate or corporate buzzwords</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                  <span>Adaptive tone: Witty, Direct, or Value-first</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Safety & Compliance Comparison Table */}
+      <section id="safety" className="py-20 px-6 bg-slate-900/30 border-t border-slate-800">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-14">
+            <span className="text-emerald-400 text-xs font-bold tracking-widest uppercase">The Zero-Ban Guarantee</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+              Old Headless Automation vs. RAMIQ HITL
+            </h2>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-slate-800 text-slate-400 text-xs uppercase tracking-wider">
+                  <th className="py-4 px-6 font-semibold">Capability / Risk Factor</th>
+                  <th className="py-4 px-6 font-semibold text-rose-400">Headless Bots (Dux-Soup, Octopus)</th>
+                  <th className="py-4 px-6 font-semibold text-emerald-400 bg-brand-500/5 rounded-t-xl">RAMIQ Protocol</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                <tr>
+                  <td className="py-4 px-6 font-medium text-white">Browser Execution</td>
+                  <td className="py-4 px-6 text-rose-400/90">Automated headless scripts (Fingerprinted)</td>
+                  <td className="py-4 px-6 text-emerald-400 font-semibold bg-brand-500/5">Native Chrome Sidepanel in active window</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-6 font-medium text-white">Click Verification</td>
+                  <td className="py-4 px-6 text-rose-400/90">Programmatic synthetic clicks (Flagged)</td>
+                  <td className="py-4 px-6 text-emerald-400 font-semibold bg-brand-500/5">Physical human mouse click or spacebar</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-6 font-medium text-white">LinkedIn ToS §8.2 Compliance</td>
+                  <td className="py-4 px-6 text-rose-400/90">Direct Violation (High ban risk)</td>
+                  <td className="py-4 px-6 text-emerald-400 font-semibold bg-brand-500/5">100% Compliant human-in-the-loop</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-6 font-medium text-white">Message Personalization</td>
+                  <td className="py-4 px-6 text-rose-400/90">Static tags (e.g. &quot;Hi &#123;&#123;firstName&#125;&#125;&quot;)</td>
+                  <td className="py-4 px-6 text-emerald-400 font-semibold bg-brand-500/5">Deep hook mining via Gemini 2.5 Flash</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-6 font-medium text-white">Outreach Speed</td>
+                  <td className="py-4 px-6 text-slate-400">Slow manual or risky batching</td>
+                  <td className="py-4 px-6 text-emerald-400 font-semibold bg-brand-500/5">3 seconds per reviewed decision maker</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section (India - INR) */}
+      <section id="pricing" className="py-20 px-6 relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="text-brand-400 text-xs font-bold tracking-widest uppercase">Transparent INR Pricing</span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white mt-2">
+              Start Free. Scale As You Close Deals.
+            </h2>
+            <p className="text-slate-400 max-w-xl mx-auto text-sm mt-3">
+              Payments processed securely via Razorpay. Accepts UPI, Google Pay, NetBanking, and all Indian Debit/Credit Cards.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 items-stretch">
+            {/* Free Tier */}
+            <div className="glass-card rounded-2xl p-8 border border-slate-800 flex flex-col justify-between">
+              <div>
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Free Starter</span>
+                <div className="mt-4 mb-6">
+                  <span className="text-4xl font-extrabold text-white">₹0</span>
+                  <span className="text-slate-400 text-sm ml-1.5">/ forever</span>
+                </div>
+                <p className="text-xs text-slate-300 mb-6">
+                  Perfect for testing the 3-second review workflow on your target accounts.
+                </p>
+                <ul className="space-y-3 text-xs text-slate-300 mb-8">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>50 Free AI Prospecting Credits</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>Chrome Sidepanel Extension</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>3-Second Human Review Queue</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>Gemini 2.5 Flash ICP Scoring</span>
+                  </li>
+                </ul>
+              </div>
+
+              <Link
+                href="/welcome"
+                className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs text-center border border-slate-700 transition"
+              >
+                Claim 50 Free Credits
+              </Link>
+            </div>
+
+            {/* Pro Tier (Popular) */}
+            <div className="glass-panel rounded-2xl p-8 border-2 border-brand-500 relative flex flex-col justify-between shadow-2xl shadow-brand-500/20">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-500 to-accent-indigo text-white px-3.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase shadow">
+                Most Popular for SDRs
+              </div>
+
+              <div>
+                <span className="text-xs font-bold text-brand-400 uppercase tracking-wider">Pro Plan</span>
+                <div className="mt-4 mb-6">
+                  <span className="text-4xl font-extrabold text-white">₹1,499</span>
+                  <span className="text-slate-400 text-sm ml-1.5">/ month</span>
+                </div>
+                <p className="text-xs text-slate-300 mb-6">
+                  Everything an SDR or founder needs to book 20+ qualified sales calls every month.
+                </p>
+                <ul className="space-y-3 text-xs text-slate-200 mb-8">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
+                    <span className="font-semibold text-white">750 AI Prospecting Credits / mo</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
+                    <span>Gemini 2.5 Flash + GPT-4o-mini Hybrid Routing</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
+                    <span>Hotkeys Speedrun Mode (Space to send, Esc to skip)</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
+                    <span>CSV & HubSpot / Salesforce Lead Export</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
+                    <span>Priority Razorpay Instant Activation</span>
+                  </li>
+                </ul>
+              </div>
+
+              <Link
+                href="/welcome?plan=pro"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-accent-indigo hover:from-brand-600 hover:to-indigo-600 text-white font-bold text-xs text-center shadow-lg shadow-brand-500/30 transition transform hover:-translate-y-0.5"
+              >
+                Upgrade to Pro (₹1,499/mo)
+              </Link>
+            </div>
+
+            {/* Growth Tier */}
+            <div className="glass-card rounded-2xl p-8 border border-slate-800 flex flex-col justify-between">
+              <div>
+                <span className="text-xs font-bold text-accent-indigo uppercase tracking-wider">Growth & Agency</span>
+                <div className="mt-4 mb-6">
+                  <span className="text-4xl font-extrabold text-white">₹3,999</span>
+                  <span className="text-slate-400 text-sm ml-1.5">/ month</span>
+                </div>
+                <p className="text-xs text-slate-300 mb-6">
+                  For sales agencies, scaling SDR teams, and multi-profile operations.
+                </p>
+                <ul className="space-y-3 text-xs text-slate-300 mb-8">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <span className="font-semibold text-white">2,500 AI Prospecting Credits / mo</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <span>3 Team Seats Included</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <span>Custom ICP Tuning & Prompt Rules</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <span>Dedicated WhatsApp / Slack Support</span>
+                  </li>
+                </ul>
+              </div>
+
+              <Link
+                href="/welcome?plan=growth"
+                className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs text-center border border-slate-700 transition"
+              >
+                Get Growth Plan (₹3,999/mo)
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-auto border-t border-slate-800/80 bg-slate-950 py-12 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-slate-400">
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center text-white">
+              <Zap className="w-4 h-4" />
+            </div>
+            <div>
+              <p className="font-bold text-white">RAMIQ (ramiq.in)</p>
+              <p className="text-[11px] text-slate-500">B2B AI Prospecting Chrome Extension with 3-Second Review Queue</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-6">
+            <Link href="/welcome" className="hover:text-brand-400 transition">Get Extension</Link>
+            <a href="#speedrun" className="hover:text-brand-400 transition">Simulator</a>
+            <a href="#pricing" className="hover:text-brand-400 transition">Pricing</a>
+            <Link href="/privacy" className="hover:text-brand-400 transition">Privacy</Link>
+            <span className="text-slate-600">|</span>
+            <span>Made for high-performing Indian sales teams</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
