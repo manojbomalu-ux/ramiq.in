@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/aggregate-analytics",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/fetch-linkedin-analytics",
+      "schedule": "0 */6 * * *"
+    },
+    {
+      "path": "/api/cron/generate-ai-summaries",
+      "schedule": "0 3 * * 1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/cron/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization"
+        }
+      ]
+    }
+  ]
+}

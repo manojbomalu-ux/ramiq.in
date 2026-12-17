@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramiq — AI Marketing Platform for Indian Startups</title>
+<meta name="description" content="Generate, Schedule, Publish & Grow with AI — built for startups in India. Ramiq helps startups and established businesses automate marketing with AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B1120;
+    --dark: #0F172A;
+    --gold: #C5A880;
+    --gold-hover: #B89B73;
+    --ivory: #FAF7F0;
+    --white: #FFFFFF;
+    --text-secondary: #94A3B8;
+    --border: rgba(148, 163, 184, 0.16);
+    --heading: #FFFFFF;
+    --body: #E2E8F0;
+    --font-heading: 'Manrope', 'Sora', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --radius: 8px;
+    --shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+    --transition: 0.25s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root { --transition: 0.01s ease; }
+    *, *::before, *::after {
+      animation-duration: 0.01s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--heading); line-height: 1.25; }
+  a { color: var(--white); text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .section { padding: 5rem 0; }
+  .section-dark { background: var(--bg); }
+  .section-light { background: var(--dark); }
+
+  .kicker { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; display: block; }
+
+  .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .section-title .gold { color: var(--gold); }
+  .section-subtitle { color: var(--text-secondary); font-size: 1.125rem; max-width: 64ch; margin: 0 auto 3rem; text-align: center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition);
+    text-decoration: none;
+    font-family: var(--font-body);
+  }
+  .btn-primary { background: var(--gold); color: var(--bg); }
+  .btn-primary:hover { background: var(--gold-hover); }
+  .btn-secondary { background: transparent; color: var(--white); border-color: var(--border); }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: -1;
+  }
+
+  nav { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); background: rgba(11, 17, 32, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; color: var(--white); letter-spacing: -0.02em; }
+  .logo .gold { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: var(--text-secondary); font-size: 0.9375rem; font-weight: 500; transition: color var(--transition); }
+  .nav-links a:hover { color: var(--white); }
+  .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+
+  .mobile-menu-btn { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; padding: 0.5rem; }
+
+  @media (max-width: 768px) {
+    .mobile-menu-btn { display: block; }
+    .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--dark); flex-direction: column; padding: 1.5rem; gap: 1rem; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .nav-cta { display: none; }
+  }
+
+  .hero { padding: 6rem 0 4rem; text-align: center; }
+  .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.03em; line-height: 1.15; }
+  .hero h1 .gold { color: var(--gold); }
+  .hero p { font-size: 1.25rem; color: var(--text-secondary); max-width: 64ch; margin: 0 auto 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .solutions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .solution-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem 2rem; background: var(--dark); transition: all var(--transition); }
+  .solution-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .solution-card h3 { font-size: 1.375rem; margin-bottom: 1rem; }
+  .solution-card p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.6; }
+
+  .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .platform-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; background: var(--dark); }
+  .platform-card h4 { font-size: 1.125rem; margin-bottom: 0.75rem; }
+  .platform-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+
+  .steps { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 3rem; }
+  .step { display: grid; grid-template-columns: 60px 1fr; gap: 2rem; align-items: start; }
+  .step-number { font-family: var(--font-heading); font-weight: 800; font-size: 2rem; color: var(--gold); }
+  .step-content h3 { font-size: 1.375rem; margin-bottom: 0.75rem; }
+  .step-content p { color: var(--text-secondary); font-size: 0.9375rem; }
+
+  .security-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .security-item { border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; background: var(--dark); text-align: center; }
+  .security-item h4 { font-size: 1.125rem; margin-bottom: 0.75rem; }
+  .security-item p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+
+  .pricing-toggle { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 3rem; justify-content: center; }
+  .toggle { position: relative; width: 64px; height: 32px; border-radius: 16px; border: 1px solid var(--border); cursor: pointer; background: var(--dark); }
+  .toggle-thumb { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; background: var(--gold); border-radius: 50%; transition: transform var(--transition); }
+  .toggle.annual .toggle-thumb { transform: translateX(30px); }
+  .toggle-label { color: var(--text-secondary); font-size: 0.9375rem; font-weight: 500; }
+  .toggle-label span { color: var(--white); }
+
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+  .pricing-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem 2rem; background: var(--dark); position: relative; display: flex; flex-direction: column; transition: border-color var(--transition); }
+  .pricing-card.popular { border-color: var(--gold); }
+  .popular-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--bg); font-size: 0.75rem; font-weight: 800; padding: 0.25rem 1rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .pricing-card h3 { font-size: 1.375rem; margin-bottom: 1rem; }
+  .price { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--white); margin-bottom: 0.25rem; }
+  .price span { font-size: 1rem; font-weight: 500; color: var(--text-secondary); }
+  .price-annual { color: var(--gold); font-size: 0.9375rem; margin-bottom: 1.5rem; display: block; }
+  .pricing-card ul { list-style: none; margin-bottom: 2rem; }
+  .pricing-card li { margin-bottom: 0.75rem; color: var(--text-secondary); font-size: 0.9rem; padding-left: 1.5rem; position: relative; }
+  .pricing-card li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .pricing-card .btn { width: 100%; margin-top: auto; }
+
+  .gst-note { margin-top: 2rem; color: var(--text-secondary); font-size: 0.875rem; text-align: center; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
+  .about-text h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+  .about-text p { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1rem; line-height: 1.7; }
+  .about-stats { display: flex; gap: 2rem; margin-top: 2rem; }
+  .stat-value { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--white); display: block; }
+  .stat-label { color: var(--text-secondary); font-size: 0.875rem; display: block; }
+
+  .dashboard-viz { margin-top: 2rem; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; background: var(--bg); }
+
+  footer { border-top: 1px solid var(--border); padding: 3rem 0; background: var(--dark); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+  .footer-brand h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+  .footer-brand p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6; }
+  .footer-col h4 { font-size: 0.9375rem; font-weight: 700; color: var(--white); margin-bottom: 1.25rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.75rem; }
+  .footer-col a { color: var(--text-secondary); font-size: 0.9rem; transition: color var(--transition); }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 1.5rem; color: var(--text-secondary); font-size: 0.875rem; text-align: center; }
+
+  .modal-overlay { position: fixed; inset: 0; background: rgba(11, 17, 32, 0.85); backdrop-filter: blur(8px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; transition: opacity var(--transition); }
+  .modal-overlay.open { display: flex; opacity: 1; }
+  .modal { background: var(--dark); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; position: relative; transform: scale(0.95); transition: transform var(--transition); }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; padding: 0.5rem; }
+  .modal-close:hover { color: var(--white); }
+  .modal h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+  .modal p { color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--white); font-family: var(--font-body); font-size: 0.9375rem; }
+  .form-group input:focus { outline: none; border-color: var(--gold); }
+  .form-error { color: #f87171; font-size: 0.8rem; margin-top: 0.4rem; display: none; }
+  .form-success { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); color: #4ade80; padding: 1rem; border-radius: var(--radius); margin-top: 1rem; display: none; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.25rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .step { grid-template-columns: 1fr; gap: 1rem; }
+    .section-title { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <div class="container nav-wrap">
+    <a href="#" class="logo" aria-label="Ramiq home">Ramiq<span class="gold">.in</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-secondary nav-cta" onclick="openModal('demo-modal')">Request Demo</a>
+      <a href="#" class="btn btn-primary nav-cta" onclick="openModal('trial-modal')">Start Free Trial</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  </div>
+</nav>
+
+<main id="content">
+
+<section class="hero reveal">
+  <div class="container">
+    <span class="kicker">Premium enterprise marketing for India</span>
+    <h1>Generate, Schedule, Publish &amp; Grow with <span class="gold">AI</span> — built for startups in India.</h1>
+    <p>Automated workflows, a digital presence engine, and AI interface adoption — designed for startups and established businesses in Bengaluru and beyond.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn btn-primary">View Pricing</a>
+      <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<section id="solutions" class="section section-light reveal">
+  <div class="container">
+    <span class="kicker">Solutions</span>
+    <h2 class="section-title">Built for two kinds of growth</h2>
+    <p class="section-subtitle">Whether you&rsquo;re a startup finding product-market fit or an established business modernizing its presence, Ramiq adapts to how you work.</p>
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <h3>Startups</h3>
+        <p>Launch fast with AI-generated content, scheduled publishing, and analytics that tell you what&rsquo;s working — without hiring a full marketing team.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Established and legacy businesses</h3>
+        <p>Modernize your digital presence with automated workflows and AI interface adoption that fits into your existing operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="platform" class="section section-dark reveal">
+  <div class="container">
+    <span class="kicker">Platform capabilities</span>
+    <h2 class="section-title">Everything your marketing needs, in one place</h2>
+    <p class="section-subtitle">Three pillars power the platform: automated workflows, a digital presence engine, and AI interface adoption.</p>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <h3>Automated Workflows</h3>
+        <p>Connect your presence and tools, then let AI handle generation, scheduling, and publishing on autopilot.</p>
+      </div>
+      <div class="platform-card">
+        <h3>Digital Presence Engine</h3>
+        <p>Build and maintain your brand voice across channels with a consistent, AI-assisted presence.</p>
+      </div>
+      <div class="platform-card">
+        <h3>AI Interface Adoption</h3>
+        <p>Adopt AI interfaces gradually with guardrails, templates, and a live pipeline you can monitor in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="section section-light reveal">
+  <div class="container">
+    <span class="kicker">How it works</span>
+    <h2 class="section-title">Four steps to a live pipeline</h2>
+    <p class="section-subtitle">From connecting your tools to monitoring results, the process is deliberately simple.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-content">
+          <h3>Connect presence &amp; tools</h3>
+          <p>Link your channels and tools so Ramiq can work with your existing setup.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-content">
+          <h3>Enable workflow &amp; AI templates</h3>
+          <p>Turn on automated workflows and apply AI templates to generate and schedule content.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-content">
+          <h3>Set guardrails</h3>
+          <p>Define brand voice, approval rules, and publishing limits so nothing goes live unchecked.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-content">
+          <h3>Monitor live pipeline</h3>
+          <p>Watch impressions, engagement, and publishing status in a single live dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security" class="section section-dark reveal">
+  <div class="container">
+    <span class="kicker">Security</span>
+    <h2 class="section-title">Security you can verify</h2>
+    <p class="section-subtitle">Enterprise-grade protection aligned to Indian and global standards — no invented certifications, just real controls.</p>
+    <div class="security-grid">
+      <div class="security-item">
+        <h3>Google Cloud Native</h3>
+        <p>Built and hosted on Google Cloud infrastructure.</p>
+      </div>
+      <div class="security-item">
+        <h3>TLS in transit</h3>
+        <p>All data encrypted in transit with TLS.</p>
+      </div>
+      <div class="security-item">
+        <h3>AES-256 at rest</h3>
+        <p>Data encrypted at rest with AES-256.</p>
+      </div>
+      <div class="security-item">
+        <h3>Bring Your Own Key</h3>
+        <p>Customer-controlled encryption keys supported.</p>
+      </div>
+      <div class="security-item">
+        <h3>IAM &amp; DPDP</h3>
+        <p>Identity and access management aligned to DPDP requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="section section-light reveal">
+  <div class="container">
+    <span class="kicker">Pricing</span>
+    <h2 class="section-title">Simple, transparent pricing</h2>
+    <p class="section-subtitle">All prices include GST. Switch between monthly and annual billing below.</p>
+
+    <div class="pricing-toggle" role="radiogroup" aria-label="Billing cycle">
+      <span class="toggle-label">Monthly <span id="toggle-monthly" aria-checked="true">●</span></span>
+      <div class="toggle" id="pricing-toggle" role="switch" aria-checked="false" tabindex="0" aria-label="Switch to annual billing">
+        <div class="toggle-thumb"></div>
+      </div>
+      <span class="toggle-label">Annual <span id="toggle-annual" aria-checked="false">○</span></span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="price">₹<span id="price-starter-monthly">4,999</span><span>/month</span></div>
+        <span class="price-annual" id="price-starter-annual" style="display:none;">₹4,499/month billed annually</span>
+        <ul>
+          <li>AI generations per month</li>
+          <li>Scheduled posts</li>
+          <li>Connected accounts</li>
+          <li>Basic analytics</li>
+          <li>Email support</li>
+        </ul>
+        <a href="#" class="btn btn-primary" onclick="openModal('trial-modal')">Start Free Trial</a>
+      </div>
+      <div class="pricing-card popular">
+        <div class="popular-badge">Most Popular</div>
+        <h3>Growth</h3>
+        <div class="price">₹<span id="price-growth-monthly">14,999</span><span>/month</span></div>
+        <span class="price-annual" id="price-growth-annual" style="display:none;">₹13,499/month billed annually</span>
+        <ul>
+          <li>AI generations per month</li>
+          <li>Scheduled posts</li>
+          <li>Connected accounts</li>
+          <li>Advanced analytics</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="#" class="btn btn-primary" onclick="openModal('trial-modal')">Start Free Trial</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Enterprise</h3>
+        <div class="price">₹<span id="price-enterprise-monthly">39,999</span><span>/month</span></div>
+        <span class="price-annual" id="price-enterprise-annual" style="display:none;">₹35,999/month billed annually</span>
+        <ul>
+          <li>Unlimited generations</li>
+          <li>Unlimited posts</li>
+          <li>Unlimited accounts</li>
+          <li>Full analytics suite</li>
+          <li>Dedicated support</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" onclick="openModal('demo-modal')">Request Demo</a>
+      </div>
+    </div>
+
+    <p class="gst-note">Prices shown include GST. Annual plans are billed upfront for the full year. Free trial and demo requests are handled by our team — no credit card required to start.</p>
+  </div>
+</section>
+
+<section id="about" class="section section-dark reveal">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="kicker">About Ramiq</span>
+        <h2>Built in Bengaluru, for India</h2>
+        <p>Ramiq is an AI marketing platform founded by Manoj, Founder &amp; Product Lead. We help Indian startups and established businesses generate, schedule, publish, and grow with AI — without the overhead of a traditional marketing agency.</p>
+        <p>From automated workflows to AI interface adoption, every feature is designed around how Indian teams actually work. Based in Bengaluru, India. Reach us at <strong>hello@ramiq.in</strong>.</p>
+        <div class="about-stats">
+          <div class="stat"><span class="stat-value">3</span><span class="stat-label">Core pillars</span></div>
+          <div class="stat"><span class="stat-value">4</span><span class="stat-label">Steps to launch</span></div>
+          <div class="stat"><span class="stat-value">2</span><span class="stat-label">Audiences served</span></div>
+        </div>
+      </div>
+      <div class="dashboard-viz" aria-label="Dashboard preview">
+        <h3 style="margin-bottom: 1rem; font-size: 1rem;">Live pipeline preview</h3>
+        <div style="display:flex; gap:0.75rem; height:120px; align-items:flex-end;">
+          <div style="flex:1; background:var(--border); border-radius:4px 4px 0 0; width:20%;"></div>
+          <div style="flex:1; background:var(--gold); border-radius:4px 4px 0 0; width:55%;"></div>
+          <div style="flex:1; background:var(--border); border-radius:4px 4px 0 0; width:35%;"></div>
+          <div style="flex:1; background:var(--gold); border-radius:4px 4px 0 0; width:80%;"></div>
+          <div style="flex:1; background:var(--border); border-radius:4px 4px 0 0; width:45%;"></div>
+        </div>
+        <p style="color:var(--text-secondary); font-size:0.8rem; margin-top:0.75px;">Impressions · Clicks · Engagement · CTR · Growth</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Ramiq<span class="gold">.in</span></h3>
+        <p>AI marketing for Indian startups. Generate, schedule, publish &amp; grow — built in Bengaluru.</p>
+        <p style="margin-top:1rem; font-size:0.85rem; color:var(--text-secondary);">hello@ramiq.in · Bengaluru, India</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#" onclick="openModal('privacy-modal')">Privacy Policy</a></li>
+          <li><a href="#" onclick="openModal('terms-modal')">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get started</h4>
+        <ul>
+          <li><a href="#" class="btn btn-secondary" style="padding:0.6rem 1rem; font-size:0.9rem;" onclick="openModal('demo-modal')">Request Demo</a></li>
+          <li><a href="#" class="btn btn-primary" style="padding:0.6rem 1rem; font-size:0.9rem; margin-top:0.5rem; display:inline-block;" onclick="openModal('trial-modal')">Start Free Trial</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Ramiq · Bengaluru, India · Built with <span style="color:var(--gold)">◆</span> for Indian startups
+    </div>
+  </div>
+</footer>
+
+<!-- Modals -->
+<div class="modal-overlay" id="demo-modal" aria-labelledby="demo-title" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('demo-modal')" aria-label="Close">×</button>
+    <h3 id="demo-title">Request a Demo</h3>
+    <p>See Ramiq in action. Our team will walk you through the platform and answer your questions.</p>
+    <form id="demo-form" novalidate>
+      <div class="form-group">
+        <label for="demo-name">Full name</label>
+        <input type="text" id="demo-name" name="name" required aria-required="true">
+        <div class="form-error" id="demo-name-error">Please enter your name</div>
+      </div>
+      <div class="form-group">
+        <label for="demo-email">Work email</label>
+        <input type="email" id="demo-email" name="email" required aria-required="true">
+        <div class="form-error" id="demo-email-error">Please enter a valid email</div>
+      </div>
+      <div class="form-group">
+        <label for="demo-company">Company</label>
+        <input type="text" id="demo-company" name="company">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Request Demo</button>
+    </form>
+    <div class="form-success" id="demo-success">Thanks! We&rsquo;ll be in touch shortly to schedule your demo.</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="trial-modal" aria-labelledby="trial-title" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('trial-modal')" aria-label="Close">×</button>
+    <h3 id="trial-title">Start Free Trial</h3>
+    <p>Try Ramiq free. No credit card required — our team will help you get set up.</p>
+    <form id="trial-form" novalidate>
+      <div class="form-group">
+        <label for="trial-name">Full name</label>
+        <input type="text" id="trial-name" name="name" required aria-required="true">
+        <div class="form-error" id="trial-name-error">Please enter your name</div>
+      </div>
+      <div class="form-group">
+        <label for="trial-email">Work email</label>
+        <input type="email" id="trial-email" name="email" required aria-required="true">
+        <div class="form-error" id="trial-email-error">Please enter a valid email</div>
+      </div>
+      <div class="form-group">
+        <label for="trial-plan">Plan interest</label>
+        <select id="trial-plan" name="plan">
+          <option value="starter">Starter — ₹4,999/month</option>
+          <option value="growth">Growth — ₹14,999/month</option>
+          <option value="enterprise">Enterprise — ₹39,999/month</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Start Free Trial</button>
+    </form>
+    <div class="form-success" id="trial-success">Great! We&rsquo;ll get your trial started and reach out shortly.</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="privacy-modal" aria-labelledby="privacy-title" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('privacy-modal')" aria-label="Close">×</button>
+    <h3 id="privacy-title">Privacy Policy</h3>
+    <p>Ramiq collects minimal personal data — name, email, and company — solely to provide the service and communicate about your account. Data is processed with your consent and stored on Google Cloud infrastructure aligned to DPDP requirements. You may request access to or deletion of your data at any time by contacting hello@ramiq.in. No data is sold to third parties.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="terms-modal" aria-labelledby="terms-title" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('terms-modal')" aria-label="Close">×</button>
+    <h3 id="terms-title">Terms of Service</h3>
+    <p>By using Ramiq you agree to these terms. The platform provides AI-powered marketing tools including content generation, scheduling, and publishing. Subscriptions are billed monthly or annually and include GST. Free trials require no credit card. Ramiq does not guarantee specific marketing outcomes. Full terms available on request at hello@ramiq.in.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* --- Navigation / mobile menu --- */
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const navLinks = document.getElementById('nav-links');
+
+  function toggleMenu() {
+    const open = navLinks.classList.toggle('open');
+    mobileBtn.setAttribute('aria-expanded', open);
+  }
+  mobileBtn.addEventListener('click', toggleMenu);
+
+  // Close mobile menu when clicking a link
+  navLinks.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      navLinks.classList.remove('open');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Close mobile menu on Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      navLinks.classList.remove('open');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      closeAllModals();
+    }
+  });
+
+  /* --- Pricing toggle --- */
+  const toggle = document.getElementById('pricing-toggle');
+  const monthlyText = document.getElementById('toggle-monthly');
+  const annualText = document.getElementById('toggle-annual');
+  const annualRows = document.querySelectorAll('.price-annual');
+  const monthlyRows = document.querySelectorAll('.price span');
+
+  function setAnnual(on) {
+    toggle.classList.toggle('annual', on);
+    toggle.setAttribute('aria-checked', on);
+    monthlyText.setAttribute('aria-checked', !on);
+    annualText.setAttribute('aria-checked', on);
+    annualRows.forEach(function (el) { el.style.display = on ? 'block' : 'none'; });
+    document.querySelectorAll('.pricing-card .price').forEach(function (card) {
+      const unit = card.querySelector('span');
+      if (unit) unit.textContent = on ? '/month billed annually' : '/month';
+    });
+  }
+
+  toggle.addEventListener('click', function () { setAnnual(!toggle.classList.contains('annual')); });
+  toggle.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setAnnual(!toggle.classList.contains('annual'));
+    }
+  });
+
+  /* --- Modals --- */
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const closeBtn = el.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    // reset any form in the modal
+    const form = el.querySelector('form');
+    if (form) {
+      form.reset();
+      const success = el.querySelector('.form-success');
+      if (success) success.style.display = 'none';
+      el.querySelectorAll('.form-error').forEach(function (err) { err.style.display = 'none'; });
+    }
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll('.modal-overlay.open').forEach(function (el) {
+      closeModal(el.id);
+    });
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModal(overlay.id);
+    });
+    const closeBtn = overlay.querySelector('.modal-close');
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeModal(overlay.id); });
+  });
+
+  /* --- Form handling (client-side only, no fake backend) --- */
+  function setupForm(formId, successId) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    const success = document.getElementById(successId);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+      form.querySelectorAll('[required]').forEach(function (field) {
+        const error = document.getElementById(field.id + '-error');
+        if (!field.value.trim()) {
+          valid = false;
+          field.setAttribute('aria-invalid', 'true');
+          if (error) error.style.display = 'block';
+        } else {
+          field.setAttribute('aria-invalid', 'false');
+          if (error) error.style.display = 'none';
+        }
+      });
+      if (!valid) return;
+      const data = {};
+      new FormData(form).forEach(function (value, key) { data[key] = value; });
+      console.log('Form submitted (client-side only, no backend):', data);
+      form.style.display = 'none';
+      success.style.display = 'block';
+      success.setAttribute('aria-live', 'polite');
+    });
+  }
+
+  setupForm('demo-form', 'demo-success');
+  setupForm('trial-form', 'trial-success');
+
+  /* --- Scroll reveal --- */
+  function reveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const windowHeight = window.innerHeight;
+    const elementVisible = 100;
+    reveals.forEach(function (el) {
+      const top = el.getBoundingClientRect().top;
+      if (top < windowHeight - elementVisible) {
+        el.classList.add('revealed');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', reveal);
+  reveal();
+
+  // Expose for inline modal handlers
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+
+})();
+</script>
+
+</body>
+</html>
