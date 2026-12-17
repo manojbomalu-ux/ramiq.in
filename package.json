@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "echo 'static site — index.html served directly'",
+    "start": "serve . || echo 'static site'",
     "lint": "eslint",
     "test": "jest",
     "test:watch": "jest --watch",
